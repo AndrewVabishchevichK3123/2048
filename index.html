@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>2048 — Лабораторная</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>2048</h1>
+      <div class="scoreboard">
+        <div class="score">Очки: <span id="score">0</span></div>
+        <div class="controls">
+          <button id="undoBtn" title="Отмена хода">↶ Отменить</button>
+          <button id="restartBtn" title="Начать заново">⟳ Заново</button>
+          <button id="leaderBtn" title="Таблица лидеров">🏆 Лидеры</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="game-wrap">
+      <div id="game" class="game">
+      </div>
+
+      <div id="mobileControls" class="mobile-controls" aria-hidden="true">
+        <button data-dir="up" class="m-btn">▲</button>
+        <div class="m-row">
+          <button data-dir="left" class="m-btn">◀</button>
+          <button data-dir="right" class="m-btn">▶</button>
+        </div>
+        <button data-dir="down" class="m-btn">▼</button>
+      </div>
+    </section>
+
+    <div id="gameOverModal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-content">
+        <h2 id="gameOverTitle">Игра окончена</h2>
+        <p id="gameOverMessage">Вы набрали <span id="finalScore">0</span> очков.</p>
+        <div id="saveSection" class="save-section">
+          <input id="playerName" type="text" placeholder="Введите имя" />
+          <button id="saveScoreBtn">Сохранить результат</button>
+        </div>
+        <p id="savedMsg" class="saved-msg hidden">Ваш рекорд сохранен.</p>
+        <div class="modal-actions">
+          <button id="restartFromModal">Начать заново</button>
+          <button id="closeModal">Закрыть</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="leaderModal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-content">
+        <h2>Таблица лидеров — топ 10</h2>
+        <table id="leaderTable" class="leader-table" aria-live="polite">
+          <thead>
+            <tr><th>#</th><th>Имя</th><th>Очки</th><th>Дата</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <div class="modal-actions">
+          <button id="closeLeader">Закрыть</button>
+          <button id="clearLeaders">Очистить таблицу</button>
+        </div>
+      </div>
+    </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
